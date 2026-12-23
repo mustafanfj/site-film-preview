@@ -25,7 +25,7 @@ export function trail(S, mat, at) { // one roadside sign per lab; each stands up
     const m = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ map: t, transparent: true })); m.rotation.y = yaw; m.position.set(f.x * .01, h, f.z * .01); G.add(m, p.mesh(mat)); G.position.set(x, y, z); S.add(G); return G; });
 }
 
-const canv = (w, h, f, k = 1) => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d'); x.scale(k, k); f(x, w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.userData = { x, f, w, h }; return t; };
+const canv = (w, h, f, k = 1) => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d', { willReadFrequently: true }); /* an iPhone sends such a drawing to the graphics chip in half the time */ x.scale(k, k); f(x, w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.userData = { x, f, w, h }; return t; };
 // every place's lettering and screens, in the set's own units
 export function boards(S, mat, J, small) {
   const G = {}, grp = n => G[n] ||= (() => { const g = new T.Group(); g.position.set(...J.sets[n].o); g.scale.setScalar(K); S.add(g); return g; })(), lit = [];
