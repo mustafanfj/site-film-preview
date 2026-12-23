@@ -1,10 +1,10 @@
 // The world: an open stretch of the Emirates from Al Ain to the Gulf and back, with one road through it, filmed like a scene.
-import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=52f1fea6';
-import { me as makeMe, buggy } from './me.js?v=52f1fea6';
-import { playground, VIEWS } from './play.js?v=52f1fea6';
-import { lens } from './lens.js?v=52f1fea6';
-import { trail, finish, boards } from './places.js?v=52f1fea6';
-import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=52f1fea6';
+import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=081ec7bb';
+import { me as makeMe, buggy } from './me.js?v=081ec7bb';
+import { playground, VIEWS } from './play.js?v=081ec7bb';
+import { lens } from './lens.js?v=081ec7bb';
+import { trail, finish, boards } from './places.js?v=081ec7bb';
+import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=081ec7bb';
 
 const RN = 1400, LAB = { x: 50.5, z: -1.1 }, GH = { x: 33, z: -1.2, L: 2.75, r: .84 }, STAGE = { x: 40.5, z: -23.4 };
 // the way he drives: off the campus forecourt, west to the sea, north through the fog, and back east
@@ -14,7 +14,7 @@ const near = (x, z) => { let m = 9e9, k = 0; RP.forEach((p, i) => { const d = (p
 const DK = .3, SY = .335, FL = G0 + .026, mixn = (a, b, k) => a + (b - a) * k; // boat deck, stage floor, any other floor
 // c: what to look at, w/h: how much must fit, spot: where he stands [x, z, y?], yaw: which way he faces; an n marks the phone's own framing
 export const STOPS = [
-  { c: [60.627, .49, .333], az: .13, el: .045, w: .62, h: .72, spot: [60.627, .333, .184], yaw: .25, pose: 'greet', fv: [38, 50] },
+  { c: [60.627, .550, .333], cn: [60.627, .535, .333], az: .13, el: .045, w: .62, h: .85, hn: .81, spot: [60.627, .333, .184], yaw: .25, pose: 'greet', fv: [38, 50] },
   { c: [60.1, .80, -1.4], cn: [60.24, .72, -1.2], az: -.14, el: .12, w: 3.9, h: 2.0, hn: 1.55, wn: 2.6, spot: [60.627, .333, .184], yaw: .35, pose: 'show', fv: [38, 46] },
   { c: [50.18, .66, -1.02], cn: [50.0, .64, -.92], az: -.40, el: .17, w: 2.35, h: 1.4, hn: 1.18, wn: 1.75, spot: [49.43, -.65, FL], yaw: .5, pose: 'press' },
   { c: [41.98, .72, -1.0], cn: [41.72, .68, -.9], az: -.24, el: .13, w: 2.5, h: 1.55, hn: 1.20, wn: 1.5, spot: [41.30, -.62, .204], yaw: .0, pose: 'show' },
@@ -125,7 +125,7 @@ export async function start(canvas, { still = false, small = false, onFrame, onS
   const r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); r.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2.25 : 2)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NoToneMapping; r.info.autoReset = false; r.debug.checkShaderErrors = location.search.includes('test'); r.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || a.z - b.z || a.id - b.id);
   const cam = new T.PerspectiveCamera(38, 1, .1, 420), mat = breathe(new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, side: T.DoubleSide })); cam.layers.enable(1);
   S.matrixWorldAutoUpdate = false; const sun = new T.DirectionalLight('#fff', 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 1536 : 2048); Object.assign(sun.shadow.camera, { left: -1.05, right: 1.05, top: 1.05, bottom: -1.05, near: .5, far: 9 }); sun.shadow.bias = -.0009; sun.shadow.normalBias = .004; sun.shadow.radius = 2; S.add(sun, sun.target);
-  const OUT = outside(S, detail, small); const U = await makeMe(S, FM, props), Car = buggy(S, FM, props);
+  const OUT = outside(S, detail, small); const U = await makeMe(S, FM, props); U.H.use('film', detail); const Car = buggy(S, FM, props);
   const lods = [], mesh = (n, m = FM.dyn, cast = true) => { const q = new T.Mesh(props(n), m); q.castShadow = cast; q.receiveShadow = cast; return q; }, grp = (p, x = 0, y = 0, z = 0) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
   /* ---- the machines ---- */
   function arm(G, k = 1.12) { const b = grp(G); b.scale.setScalar(k); b.add(mesh('arm0')); const a0 = grp(b, 0, .17, 0), a1 = grp(a0); a1.add(mesh('arm1')); const a2 = grp(a1, 0, .42, 0); a2.add(mesh('arm2')); const a3 = grp(a2, 0, .36, 0); a3.add(mesh('arm3')); const cube = new T.Mesh(rbox(.085, .085, .085, .012), breathe(new T.MeshStandardMaterial({ color: '#c8452c', roughness: .55 }))); cube.castShadow = cube.receiveShadow = true; G.add(cube); const tip = grp(a3, 0, .175, 0); return { b, a1, a2, a3, tip, cube }; }

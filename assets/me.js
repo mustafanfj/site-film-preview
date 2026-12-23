@@ -1,13 +1,13 @@
 // Mustafa on his journey: which gesture, which clothes and which props belong to what he is doing; and his car.
-import { T, V, clamp, sm, R } from './kit.js?v=52f1fea6';
-import { makeHim, RT } from './him.js?v=52f1fea6';
-import { K, get } from './film.js?v=52f1fea6';
+import { T, V, clamp, sm, R } from './kit.js?v=081ec7bb';
+import { makeHim, RT } from './him.js?v=081ec7bb';
+import { K, get } from './film.js?v=081ec7bb';
 const DO = { // right hand, left hand, and what else he does
   stand: ['idle', 'idle'], walk: ['idle', 'idle'], wave: ['wave', 'idle'], hi: ['wave', 'idle'], thumb: ['thumb', 'idle'], both: ['open', 'open'], tourR: ['show', 'idle'], tourL: ['idle', 'show'], down: ['down', 'idle'], greet: ['greet', 'idle'], ready: ['idle', 'idle'], fly: ['pad', 'pad'], hold: ['look', 'look', { tab: 1 }], snap: ['snap', 'snap', { tab: 1 }], show: ['show', 'idle'], sit: ['wheel', 'wheel', { sit: 1 }], look: ['wheel', 'wheel', { sit: 1, bend: .10 }], press: ['push', 'lean', { bend: .12 }], push: ['push', 'lean', { bend: .10 }], sail: ['point', 'idle', { bend: .06 }], print: ['open', 'strap'], talk: ['talk', 'open'], carry: ['dish', 'dish'], track: ['dish', 'dish', { up: 1 }], climb: ['frame', 'push', { bend: .16 }], strap: ['show', 'strap'], back: ['wave', 'strap'], tablet: ['idle', 'side', { tab: 2 }] };
 export async function me(S, FM, props) {
   const H = await makeHim(S, get, 'c'), root = H.root, look = H.look, wear = []; root.scale.setScalar(K); root.traverse(m => { m.frustumCulled = false; }); look.hand = null; look.hk = 0;
   const put = (nm, bone, places) => { const m = new T.Mesh(props(nm), FM.dyn); m.castShadow = m.receiveShadow = true; m.layers.set(1); m.frustumCulled = false; const g = new T.Group(); g.add(m); if (bone >= 0) { const p = V(...J[bone]); m.position.copy(p).negate(); H.B[bone].add(g); } else root.add(g); g.visible = false; wear.push({ g, places, k: 0 }); return g; }, J = await get('him-c.json', 'json').then(j => j.joints);
-  put('ghutra', 3, [8]); put('cap', 3, [7]); put('vest', 1, [5]); put('pack', 1, [9, 10, 11, 12, 13]); const dish = put('dish', -1, [7]);
+  put('ghutra', 3, [8]); { const m = put('cap', 3, [7]).children[0], s = V(.86, .90, .86), c = V(0, .772, 0); m.scale.copy(s); m.position.add(c.clone().sub(c.clone().multiply(s))); } put('vest', 1, [5]); put('pack', 1, [9, 10, 11, 12, 13]); const dish = put('dish', -1, [7]);
   let wA = 0, sit = 0, bend = 0, tab = 0, first = true, talkT = -1; const a = V(), b = V(), at = { line: 0 };
   return { root, look, H, eyeY: H.eyeY * K, top: H.top * K, say(sec) { talkT = sec; }, set(pose, place, walk, t, dt, still) {
       const d = DO[pose] || DO.stand, x = d[2] || {}, k = first || still ? 1 : 1 - Math.exp(-dt * 9); first = false; wA += ((pose === 'walk' || pose === 'carry' ? 1 : pose === 'climb' ? .7 : 0) - wA) * k; if (wA < .002) wA = 0; sit += ((x.sit || 0) - sit) * (still ? 1 : 1 - Math.exp(-dt * 14)); bend += ((x.bend || 0) - bend) * k; if (talkT > 0) talkT -= dt; RT.value.set(t, still ? 0 : 1.1 + wA * .5);
