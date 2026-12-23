@@ -126,7 +126,7 @@ else{bool late=(h>1.5&&h<2.5)||h>3.5;float front=h>2.5&&h<3.5?-1.:late?L:A;a=smo
     // the camera swims to a coral, takes its picture, and the print goes up to be checked and hung
     gz.max = .52; if (mode !== 'reef') { if (gz.shot && !Reef.busy()) { gz.wait -= dt; if (gz.wait < 0) { gz.n = (gz.n + 1) % CORAL0.length; pick(CORAL0[gz.n]); } } }
     const bd = V(boatHome.x, gz.goal.y, boatHome.z).sub(gz.goal).setY(0); RB.copy(gz.goal).addScaledVector(bd.normalize(), (gz.q[3] === 'table' ? .6 : .46) + gz.q[4] * .75); RB.y += .16 + gz.q[4] * .5; const far = gz.rov.distanceTo(RB), st = Math.min(1, (1 - Math.exp(-dt * (mode === 'reef' ? 2.6 : 5)))); gz.rov.lerp(RB, st); gz.rov.y += Math.sin(t * 1.7) * .0006; gz.o.lerp(gz.goal, 1 - Math.exp(-dt * 4)); gz.from.copy(gz.rov); gz.R += (gz.max * wr * (far < .25 ? 1 : .35) - gz.R) * (1 - Math.exp(-dt * 5)); if (mode === 'reef' && gz.idle) gz.R *= .8; gz.calm = far < .12 ? gz.calm + dt : 0;
-    if (!gz.shot && gz.calm > (mode === 'reef' ? .7 : .25) && gz.v) { gz.shot = 1; gz.wait = .5; if (mode !== 'reef') Reef.q = [0, 2, 1, 0, 1, 2][gz.n % 6]; Reef.take(gz.rov, gz.goal, gz.q[3], gz.q[4]); if (mode === 'reef') { const i = CPIP.indexOf(gz.q); gz.pip = i; } } if (mode === 'reef') say(); }
+    if (!gz.shot && gz.calm > (mode === 'reef' ? .7 : .25) && gz.v) { gz.shot = 1; gz.wait = .5; if (mode !== 'reef') Reef.q = [0, 2, 1, 0, 1, 2][gz.n % 6]; Reef.take(gz.rov, gz.goal, gz.q[3], gz.q[4], still); if (mode === 'reef') { const i = CPIP.indexOf(gz.q); gz.pip = i; } } if (mode === 'reef') say(); }
 
   /* ---- what the panel says ---- */
   function say() {
