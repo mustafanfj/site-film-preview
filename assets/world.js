@@ -1,10 +1,10 @@
 // The world: an open stretch of the Emirates from Al Ain to the Gulf and back, with one road through it, filmed like a scene.
-import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=15efb9e1';
-import { me as makeMe, buggy } from './me.js?v=15efb9e1';
-import { playground, VIEWS } from './play.js?v=15efb9e1';
-import { lens } from './lens.js?v=15efb9e1';
-import { trail, finish, boards } from './places.js?v=15efb9e1';
-import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=15efb9e1';
+import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=9ab3143e';
+import { me as makeMe, buggy } from './me.js?v=9ab3143e';
+import { playground, VIEWS } from './play.js?v=9ab3143e';
+import { lens } from './lens.js?v=9ab3143e';
+import { trail, finish, boards } from './places.js?v=9ab3143e';
+import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=9ab3143e';
 
 const RN = 1400, LAB = { x: 50.5, z: -1.1 }, GH = { x: 33, z: -1.2, L: 2.75, r: .84 }, STAGE = { x: 40.5, z: -23.4 };
 // the way he drives: off the campus forecourt, west to the sea, north through the fog, and back east
