@@ -165,7 +165,7 @@ main{transition:opacity .28s ease}.playing main,.playing .back{opacity:0!importa
 .route{background:none}.route a::before{background:color-mix(in srgb,var(--sky) 60%,transparent)}
 .hello h1{z-index:1;color:#fff6e6;text-shadow:0 2px 34px rgb(70 40 20/.28)}
 body::after{display:none}
-@media(max-width:760px){.stop .reel button{height:clamp(150px,25svh,204px)}.route{background:none}.route a::before{background:color-mix(in srgb,var(--hi) 24%,transparent)}.stop .cb{padding:15px 20px 16px}.stop .card .go{margin-top:12px}.card h2{font-size:1.8125rem;margin-bottom:6px}}
+@media(max-width:760px){.route{background:none}.route a::before{background:color-mix(in srgb,var(--hi) 24%,transparent)}}
 .exp>h2{color:#fff6e6;text-shadow:0 2px 26px rgb(50 26 14/.55),0 1px 3px rgb(50 26 14/.35)}
 /* loading */
 #dawn{--k:.03;--b:max(124px,15svh);--h:max(38svh,17vw);position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none;background:linear-gradient(#8a6590,#c67f86 30%,#f0a981 50%,#f9c793 60%)}.load #dawn,.hold #dawn{display:block}.on:not(.hold) #dawn{opacity:0;transition:opacity 1s ease .25s}
@@ -184,9 +184,6 @@ body::after{display:none}
 
 /* nothing of the journey shows while the world loads */
 .load .stop,.load .sheet,.load .exp,.load .fin{visibility:hidden}
-/* the photo comes first on a phone: its labels stay small, and the longer paragraph waits behind Read more */
-@media(max-width:760px){.reel span{left:8px;bottom:8px;font-size:13px;padding:5px 10px;border-radius:10px}.stop:not(#tour) .rw~.cb .lead+p{display:none}}
-@media(min-width:761px){#mb .was{display:none}}#mb .was{margin:12px 0 0}
 /* the overview */
 .hello{margin-bottom:62svh}#tour{margin-bottom:66svh}#tour .card .lead{margin-bottom:5px}
 .hint{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);text-align:left;font-size:15px;line-height:1.3;cursor:pointer}.hint b{display:block;font:400 1.5rem/1.05 var(--display);letter-spacing:-.012em;margin-bottom:3px}

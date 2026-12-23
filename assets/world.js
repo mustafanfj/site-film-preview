@@ -1,10 +1,10 @@
 // The world: an open stretch of the Emirates from Al Ain to the Gulf and back, with one road through it, filmed like a scene.
-import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=dafac0f6';
-import { me as makeMe, buggy } from './me.js?v=dafac0f6';
-import { playground, VIEWS } from './play.js?v=dafac0f6';
-import { lens } from './lens.js?v=dafac0f6';
-import { trail, finish, boards } from './places.js?v=dafac0f6';
-import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=dafac0f6';
+import { T, C, R, clamp, sm, V, Pile, M, box, cyl, ball, lump, tube, rod, rbox, sign } from './kit.js?v=3fe91300';
+import { me as makeMe, buggy } from './me.js?v=3fe91300';
+import { playground, VIEWS } from './play.js?v=3fe91300';
+import { lens } from './lens.js?v=3fe91300';
+import { trail, finish, boards } from './places.js?v=3fe91300';
+import { K as KS, SEA, G0, AIR, land, coast, r1, r2, roadLine, get, picture, PHONE, stuff, outside, rest as goHome, lensStack, curtain, breathe } from './film.js?v=3fe91300';
 
 const RN = 1400, LAB = { x: 50.5, z: -1.1 }, GH = { x: 33, z: -1.2, L: 2.75, r: .84 }, STAGE = { x: 40.5, z: -23.4 };
 // the way he drives: off the campus forecourt, west to the sea, north through the fog, and back east
@@ -217,7 +217,9 @@ void main(){vec2 p=l.xz;float e=.006,h=H(p),hx=H(p+vec2(e,0.)),hz=H(p+vec2(0.,e)
     // camera
     const i = a.i, hf = i === 0 ? (a.f < .5 ? 1 : 2) : 0, f = hf === 1 ? a.f * 2 : hf ? a.f * 2 - 1 : a.f, X = hf === 2 ? TOUR : STOPS[i], Y = hf === 1 ? TOUR : STOPS[i + 1], e = i === 12 ? sm(.1, 1, f) : sm(0, 1, f), end = i === 12 ? e : 0, n = N(), Z = (P, k) => n && P[k + 'n'] !== undefined ? P[k + 'n'] : P[k], q = i === 0 || i === 12 ? 0 : sm(0, .28, f) * sm(1, .72, f), far = i === 0 ? 0 : 1, up = 1 - lift, qv = Math.max(q, up * far), RD = RIDE[i]; tgt.set(...Z(X, 'c')).lerp(V(...Z(Y, 'c')), e).lerp(V(p.x, p.y + .30, p.z), q * .94);
     const w0 = mixn(Z(X, 'w'), Z(Y, 'w'), e), w = mixn(w0, (RD.w || 2.8) * (n ? .72 : 1.25), q) , h0 = mixn(Z(X, 'h'), Z(Y, 'h'), e), h = mixn(h0, 1.5, q), az = smA(smA(Z(X, 'az'), Z(Y, 'az'), e), RD.az, q) + mx * .05, el = Math.max(.02, mixn(mixn(Z(X, 'el'), Z(Y, 'el'), e), RD.el, q) + my * .02), fw = n ? 1 : mixn(mixn(.62, .9, q), .9, end), Fa = FR[hf === 2 ? .5 : i] || [0, H0 * .5], Fb = FR[hf === 1 ? .5 : i + 1] || Fa, ft = mixn(Fa[0], Fb[0], e), room = i === 0 ? sm(0, 1, cv) : 1, fb = mixn(mixn(H0 * .93, Fa[1], room), Fb[1], e), fh = n ? mixn((fb - ft) / H0 * .96, .72, up * far) : mixn(.84, (fb - ft) / H0, end), fv = P => (P.fv || [34, 43])[n ? 1 : 0], tn = Math.tan((cam.fov = mixn(fv(X), fv(Y), e)) * Math.PI / 360);
-    const d = Math.max(h / 2 / tn / fh, w / 2 / tn / (W0 / H0) / fw); pk += ((P5.mode ? 1 : 0) - pk) * (still ? 1 : 1 - Math.exp(-dt * 4.2)); if (pk < .0005) pk = 0; dist = d; let D = d, AZ = az, EL = el; if (pk) { const free = (H0 - pan - 24) / H0, dp = Math.max(pv.h / 2 / tn / free, (n ? pv.wn ?? pv.w : pv.w) / 2 / tn / (W0 / H0) / (n ? .96 : .8)), pc = V(...(n && pv.cn || pv.c)); tgt.lerp(pc, pk); D = mixn(d, dp, pk); AZ = smA(az, pv.az + mx * .04, pk); EL = mixn(el, pv.el, pk); dist = D; }
+    // a tall card leaves little room on a phone: then the camera comes closer to him instead of making everything small
+    const near1 = n && lift > .01 && i > 0 && i < 12 ? (1 - sm(.15, .30, (fb - ft) / H0)) * lift * (1 - q) : 0, cl = 1 - .36 * near1; if (near1 > 0 && a.near !== 5 && a.near !== 6) tgt.lerp(V(p.x + (tgt.x - p.x) * .55, p.y + .27, p.z + (tgt.z - p.z) * .55), near1);
+    const d = Math.max(h * cl / 2 / tn / fh, w * cl / 2 / tn / (W0 / H0) / fw); pk += ((P5.mode ? 1 : 0) - pk) * (still ? 1 : 1 - Math.exp(-dt * 4.2)); if (pk < .0005) pk = 0; dist = d; let D = d, AZ = az, EL = el; if (pk) { const free = (H0 - pan - 24) / H0, dp = Math.max(pv.h / 2 / tn / free, (n ? pv.wn ?? pv.w : pv.w) / 2 / tn / (W0 / H0) / (n ? .96 : .8)), pc = V(...(n && pv.cn || pv.c)); tgt.lerp(pc, pk); D = mixn(d, dp, pk); AZ = smA(az, pv.az + mx * .04, pk); EL = mixn(el, pv.el, pk); dist = D; }
     hk = 0; if (hp) { // a far jump: the camera starts to lift at once; the page swaps under a still of this view, and the camera settles onto the new place from a little above
       const h = hp, t = h.t; if (!h.fired && t >= h.swap) { h.fired = true; h.mid(); h.fr = 0; } hk = !h.fired ? .3 * (1 - (1 - t / h.swap) ** 3) : .85 * (1 - clamp((t - h.swap) / h.T, 0, 1)) ** 3; if (h.fired && !h.near && t >= h.swap + .22) { h.near = true; h.end?.(); } if (h.fired && t >= h.swap + h.T && hp === h) hp = null; D *= 1 + .35 * hk; EL = mixn(EL, Math.min(1.1, EL + .25), hk); dist = D; }
     let ox = n ? 0 : -(1 - end) * room * mixn(.18, .13, clamp(1 - s, 0, 1)) * (1 - .75 * q), oy = n ? mixn(.5 - (ft + fb) / 2 / H0, -.05, up * far) : mixn(0, -.10, clamp(1 - s, 0, 1)) + end * (.5 - (ft + fb) / 2 / H0); ox = mixn(ox, 0, pk) * (1 - hk); oy = mixn(oy, (pan / 2 - 6) / H0, pk) * (1 - hk);
