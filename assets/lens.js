@@ -4,11 +4,11 @@ import { UI } from './mind.js';
 const KIND = { leaf: 1, leaf2: 1, leaf3: 1, pink: 1, rose: 1, amber: 1, lilac: 1, tomato: 1, sick: 2, bleach: 2, sand: 0, sand2: 0, wet: 0, bed: 0, cut: 0, cut2: 0, soil: 0, road: 0 };
 export function lens({ S, r, cam, pal }) {
   const o = new T.Vector3(), U = { o: { value: o }, R: { value: 0 }, t: { value: 0 }, pal: { value: pal } }, over = new T.ShaderMaterial({ side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, uniforms: U,
-    vertexShader: `attribute float kind;attribute vec4 info;uniform sampler2D pal;varying vec3 w;varying vec3 n;varying float k;void main(){vec4 p=vec4(position,1.);vec3 q=normal;
+    vertexShader: `attribute float kind;attribute vec4 info8;uniform sampler2D pal;varying vec3 w;varying vec3 n;varying float k;void main(){vec4 p=vec4(position,1.);vec3 q=normal;
 #ifdef USE_INSTANCING
 p=instanceMatrix*p;q=mat3(instanceMatrix)*q;
 #endif
-vec4 a=modelMatrix*p;w=a.xyz;n=mat3(modelMatrix)*q;k=info.y>.5?texelFetch(pal,ivec2(int(info.x+.5),0),0).a:kind;gl_Position=projectionMatrix*viewMatrix*a;}`,
+vec4 a=modelMatrix*p;w=a.xyz;n=mat3(modelMatrix)*q;k=info8.y>.002?texelFetch(pal,ivec2(int(info8.x*255.+.5),0),0).a:kind;gl_Position=projectionMatrix*viewMatrix*a;}`,
     fragmentShader: `uniform vec3 o;uniform float R,t;varying vec3 w;varying vec3 n;varying float k;void main(){float d=distance(w,o);if(d>R)discard;float up=.62+.38*clamp(.5+.5*normalize(n).y+.25*normalize(n).z,0.,1.);
 vec3 c=k>1.5?mix(vec3(1.,.30,.25),vec3(1.,.62,.42),.5+.5*sin(t*4.2)):k>.5?vec3(.24,.84,.60):k<-.5?vec3(.40,.47,.62):vec3(.085,.13,.20);c*=up;float e=smoothstep(R-.045,R-.012,d);gl_FragColor=vec4(mix(c*1.25,vec3(1.,1.15,1.08),e),1.);}` });
   // the circle is small: whatever does not reach into it is left out of this second drawing
@@ -20,7 +20,7 @@ vec3 c=k>1.5?mix(vec3(1.,.30,.25),vec3(1.,.62,.42),.5+.5*sin(t*4.2)):k>.5?vec3(.
     flat(eye, rt, at, R) { UF.o.value.copy(at); UF.R.value = R; S.overrideMaterial = plain; r.setRenderTarget(rt); r.setClearColor(0, 1); r.clear(); r.render(S, eye); S.overrideMaterial = null; r.setRenderTarget(null); r.setClearColor(0, 0); },
     mark() { // sort every surface once: ground, living, in trouble, or something else
       const names = Object.keys(C), P = names.map(n => new T.Color(C[n])), memo = new Map();
-      S.traverse(m => { if ((m.isSprite || m.material?.transparent) && !(m.layers.mask & 4)) m.layers.set(1); if (!m.isMesh || m.userData.kind || m.geometry.attributes.kind || m.geometry.userData.kind) return; const a = m.geometry.attributes.color, N = m.geometry.attributes.position.count, q = new Int8Array(N).fill(-1); if (a && !m.isInstancedMesh) for (let i = 0; i < N; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), key = (x * 63 | 0) << 12 | (y * 63 | 0) << 6 | (z * 63 | 0); let b = memo.get(key); if (b === undefined) { let d = 9; P.forEach((p, j) => { const e = (p.r - x) ** 2 + (p.g - y) ** 2 + (p.b - z) ** 2; if (e < d) { d = e; b = KIND[names[j]] ?? -1; } }); memo.set(key, b); } q[i] = b; } m.geometry.setAttribute('kind', new T.BufferAttribute(q, 1)); });
+      S.traverse(m => { if ((m.isSprite || m.material?.transparent) && !(m.layers.mask & 4)) m.layers.set(1); if (!m.isMesh || m.userData.kind || m.geometry.attributes.kind || m.geometry.userData.kind) return; const a = m.geometry.attributes.color, N = m.geometry.attributes.position.count, q = new Int8Array(N).fill(-1); if (a && !m.isInstancedMesh) for (let i = 0; i < N; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), key = (x * 63 | 0) << 12 | (y * 63 | 0) << 6 | (z * 63 | 0); let b = memo.get(key); if (b === undefined) { let d = 9; P.forEach((p, j) => { const e = (p.r - x) ** 2 + (p.g - y) ** 2 + (p.b - z) ** 2; if (e < d) { d = e; b = KIND[names[j]] ?? -1; } }); memo.set(key, b); } q[i] = b; } m.geometry.setAttribute('kind', new T.BufferAttribute(new Float32Array(q), 1)); });
       cam.layers.enable(1);
     },
     pre(g) { const R = g.R; cone.visible = R > .03; if (cone.visible) { cone.position.copy(g.from); cone.lookAt(g.o); const L = g.from.distanceTo(g.o); cone.scale.set(R * .92, R * .92, L); cone.material.uniforms.a.value = .34 * Math.min(1, R / g.max); } },
