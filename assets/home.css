@@ -184,11 +184,19 @@ body::after{display:none}
 
 /* nothing of the journey shows while the world loads */
 .load .stop,.load .sheet,.load .exp,.load .fin{visibility:hidden}
-/* the overview */
-.hello{margin-bottom:62svh}#tour{margin-bottom:66svh}#tour .card .lead{margin-bottom:5px}
-.hint{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);text-align:left;font-size:15px;line-height:1.3;cursor:pointer}.hint b{display:block;font:400 1.5rem/1.05 var(--display);letter-spacing:-.012em;margin-bottom:3px}
-.hint i{position:relative;flex:none;width:26px;height:42px;border:2px solid var(--bg);border-radius:14px}.hint i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:10px;margin-left:-3px;border-radius:3px;background:var(--bg);animation:hint 1.9s cubic-bezier(.5,0,.2,1) infinite}@keyframes hint{0%{transform:translateY(14px);opacity:0}20%{opacity:1}70%{transform:none;opacity:1}100%{transform:translateY(-3px);opacity:0}}
-@media(hover:hover) and (pointer:fine){.hint i::after{animation-name:hintd}}@keyframes hintd{0%{transform:none;opacity:0}20%{opacity:1}70%{transform:translateY(14px);opacity:1}100%{transform:translateY(17px);opacity:0}}@media(prefers-reduced-motion:reduce){.hint i::after{animation:none}}
+/* the overview: a model of the trip on a table. While this card holds still, scrolling drives the little jeep past every place on it */
+.hello{margin-bottom:62svh}#tour{margin-bottom:66svh}#tour::after,.fine #tour::after{height:172svh}
+.ts{display:grid}.tp{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .12s ease,visibility 0s .12s}.tp.now{visibility:visible;opacity:1;transition:opacity .22s ease .06s,visibility 0s}
+.tp h3{font:400 1.875rem/1.1 var(--display);letter-spacing:-.016em;margin-bottom:8px;color:var(--ink)}.tp .main,.set{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:500;font-size:16px;text-decoration:none;cursor:pointer}.tp .main{margin-top:auto;background:var(--field-soft);color:var(--ink)}.tp p{margin-bottom:14px}
+.set{width:100%;justify-content:center;margin-top:10px;background:var(--ink);color:var(--bg);transition:scale .16s var(--ease-out)}.set:active,.tp .main:active{scale:.98}.tp .main{transition:scale .16s var(--ease-out)}.picked .tp .main{background:var(--ink);color:var(--bg)}.picked .set{background:var(--field-soft);color:var(--ink)}@media(hover:hover) and (pointer:fine){.set:hover,.picked .tp .main:hover{background:#2a340a}.picked .set:hover{background:#cfd9a6}}
+.tp .how{margin-bottom:12px}.how{display:flex;gap:14px;align-items:center}.how i{position:relative;flex:none;width:26px;height:42px;border:2px solid var(--ink);border-radius:14px}.how i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:10px;margin-left:-3px;border-radius:3px;background:var(--ink);animation:hint 1.9s cubic-bezier(.5,0,.2,1) infinite}@keyframes hint{0%{transform:translateY(14px);opacity:0}20%{opacity:1}70%{transform:none;opacity:1}100%{transform:translateY(-3px);opacity:0}}
+@media(hover:hover) and (pointer:fine){.how i::after{animation-name:hintd}}@keyframes hintd{0%{transform:none;opacity:0}20%{opacity:1}70%{transform:translateY(14px);opacity:1}100%{transform:translateY(17px);opacity:0}}@media(prefers-reduced-motion:reduce){.how i::after{animation:none}.tp{transition:none!important}}
+#toy{position:fixed;z-index:1;left:0;top:0;width:0;height:0;visibility:hidden}#toy button{position:absolute;left:0;top:0;width:0;height:0;padding:0;background:none;cursor:pointer}
+#toy span{position:absolute;left:0;top:0;transform:translate(-50%,0);opacity:0;padding:6px 10px;border-radius:9px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;line-height:1.15;white-space:nowrap;box-shadow:0 3px 10px -3px rgb(56 45 20/.5);transition:opacity .2s ease,background-color .16s ease,color .16s ease}#toy .bk span{transform:translate(-50%,-100%)}#toy span::before{content:"";position:absolute;inset:-9px -5px}
+.toyin #toy{visibility:visible}.toyin #toy span{opacity:1}#toy button[aria-current] span{background:var(--ink);color:var(--bg)}@media(hover:hover) and (pointer:fine){#toy button:not([aria-current]):hover span{background:var(--field-soft)}}#toy button:focus-visible{outline:0}#toy button:focus-visible span{outline:3px solid var(--ink);outline-offset:2px}
+@media(min-width:761px) and (orientation:portrait){#tour .card{top:calc(100svh - var(--h,300px) - 40px);margin-inline:auto}}
+.nogl #toy,.playing #toy,.hop #toy{display:none}
+@media(max-width:760px){.tp h3{font-size:1.625rem;margin-bottom:5px}#toy span{font-size:13px;padding:5px 7px}.tp .how~p{display:none}.tp p{margin-bottom:10px}.tp .main,.set{min-height:46px}}
 
 /* a tablet's toolbar stays put, so the picture is made for the part that can be seen */
 @media(min-width:761px){#world,#snap{height:100dvh}}
