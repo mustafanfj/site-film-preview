@@ -185,9 +185,9 @@ body::after{display:none}
 /* nothing of the journey shows while the world loads */
 .load .stop,.load .sheet,.load .exp,.load .fin{visibility:hidden}
 /* the overview: a model of the trip on a table. While this card holds still, scrolling drives the little jeep past every place on it */
-#tour{margin-bottom:66svh}#tour::after,.fine #tour::after{height:205svh}
+#tour{margin-bottom:66svh}#tour::after,.fine #tour::after{height:112svh}
 /* there is no card here: he says it himself, standing behind the table. The same words stay on the page for screen readers, and as a plain card where there is no 3D */
-.hello{margin-bottom:62svh}.js:not(.nogl) .hello{margin-bottom:82svh}.js:not(.nogl) #tour .card{top:50svh;height:1px;width:1px;box-shadow:none;background:none;opacity:0;pointer-events:none}.nogl .tp+.tp{margin-top:8px}.nogl :is(#tp0,#tp3,#tp4,#tp5,#tp6,#tp7,#tp8,#tp11){display:none}.nogl #tour::after{height:8svh}
+.hello{margin-bottom:62svh}.js:not(.nogl) .hello{margin-bottom:82svh}.js:not(.nogl) #tour .card{top:50svh;height:1px;width:1px;box-shadow:none;background:none;opacity:0;pointer-events:none}.nogl .tp+.tp{margin-top:8px}.nogl #tour::after{height:8svh}
 #talk.big{max-width:min(660px,calc(100vw - 24px))}#talk.big span{font-size:18px;line-height:1.38;padding:14px 20px 15px;border-radius:22px}
 #toy{position:fixed;z-index:1;left:0;top:0;width:0;height:0;visibility:hidden}#toy button{position:absolute;left:0;top:0;width:0;height:0;padding:0;background:none;cursor:pointer}
 #toy span{position:absolute;left:0;top:0;transform:translate(-50%,0);opacity:0;padding:6px 10px;border-radius:9px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;line-height:1.15;white-space:nowrap;box-shadow:0 3px 10px -3px rgb(56 45 20/.5);transition:opacity .2s ease,background-color .16s ease,color .16s ease}#toy .bk span{transform:translate(-50%,-100%)}#toy span::before{content:"";position:absolute;inset:-9px -5px}

@@ -1,6 +1,6 @@
 // Signs and screens: the boards beside each lab, the last road sign, the stage and the screens that show his work.
-import { T, C, V, Pile, M, box, cyl, rod, rbox, sign, live, APPLE } from './kit.js?v=e7b166d5';
-import { K, G0, breathe } from './film.js?v=e7b166d5';
+import { T, C, V, Pile, M, box, cyl, rod, rbox, sign, live, APPLE } from './kit.js?v=d1f84dcc';
+import { K, G0, breathe } from './film.js?v=d1f84dcc';
 function cheque(a, b) { return sign([a, b], .82, .38, { bg: '#fbf6e6', fg: C.ink, size: .62 }); }
 const DOTS = innerWidth < 700 ? .5 : 1; // signs are small on a phone
 export function finish(S, mat, x, z) { const G = new T.Group(), p = new Pile(); // the road goes on under a highway sign, the kind that hangs over the road to Al Ain
