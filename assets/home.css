@@ -212,3 +212,7 @@ body::after{display:none}
 .fine .stop::after,.fine .beat::after{height:12svh}
 /* on a computer each card is a sheet of its own, drawn once and then only moved */
 .fine .card{will-change:transform}
+/* the big name leaves with the loading screen, so nothing covers the flight, and rises again as the drone reaches him, just ahead of the card */
+.on:not(.hold):not(.greet) .hello h1 span{opacity:0;transition:opacity .55s ease .1s}
+.on.greet .hello h1 span{animation:rise .95s var(--ease-out) backwards}.on.greet .hello h1 span:nth-child(2){animation-delay:.09s}@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@media(prefers-reduced-motion:reduce){.on .hello h1 span,.on.greet .hello h1 span{animation:none!important;transition:none!important}}
