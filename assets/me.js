@@ -1,7 +1,7 @@
 // Mustafa on his journey: which gesture, which clothes and which props belong to what he is doing; and his car.
-import { T, V, clamp, sm, R } from './kit.js?v=cb295560';
-import { makeHim, RT } from './him.js?v=cb295560';
-import { K, get } from './film.js?v=cb295560';
+import { T, V, clamp, sm, R } from './kit.js?v=1a0ef0bc';
+import { makeHim, RT } from './him.js?v=1a0ef0bc';
+import { K, get } from './film.js?v=1a0ef0bc';
 const DO = { // right hand, left hand, and what else he does
   stand: ['idle', 'idle'], walk: ['idle', 'idle'], wave: ['wave', 'idle'], hi: ['wave', 'idle'], thumb: ['thumb', 'idle'], both: ['open', 'open'], tourR: ['show', 'idle'], tourL: ['idle', 'show'], down: ['down', 'idle'], greet: ['greet', 'idle'], ready: ['idle', 'idle'], fly: ['pad', 'pad'], hold: ['look', 'look', { tab: 1 }], snap: ['snap', 'snap', { tab: 1 }], show: ['show', 'idle'], sit: ['wheel', 'wheel', { sit: 1 }], bench: ['rest', 'rest', { bend: .13 }], bench2: ['show', 'rest', { bend: .08 }], look: ['wheel', 'wheel', { sit: 1, bend: .10 }], press: ['push', 'lean', { bend: .12 }], push: ['push', 'lean', { bend: .10 }], sail: ['point', 'idle', { bend: .06 }], print: ['open', 'strap'], talk: ['talk', 'open'], carry: ['dish', 'dish'], track: ['dish', 'dish', { up: 1 }], climb: ['frame', 'push', { bend: .16 }], strap: ['show', 'strap'], back: ['wave', 'strap'], tablet: ['idle', 'side', { tab: 2 }] };
 export async function me(S, FM, props) {

@@ -1,7 +1,7 @@
 // The overview: the whole trip as a model on a table in front of him. The visitor's scrolling drives a little jeep along its road,
 // forwards and backwards, and the place it is passing comes up to be looked at. Nothing here runs on a clock.
-import { T, V, M, clamp, sm, Pile, box, cyl, ball, lump, rod, rbox } from './kit.js?v=cb295560';
-import { buggy } from './me.js?v=cb295560';
+import { T, V, M, clamp, sm, Pile, box, cyl, ball, lump, rod, rbox } from './kit.js?v=1a0ef0bc';
+import { buggy } from './me.js?v=1a0ef0bc';
 export function table({ S, FM, props, mat, mesh, drone, ft, breathe, twin }) {
   const pm = f => { const p = new Pile(); f(p); return p.mesh(mat); }, solid = g => g.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
   const FILL = [
