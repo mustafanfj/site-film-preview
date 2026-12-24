@@ -192,3 +192,9 @@ body::after{display:none}
 
 /* a tablet's toolbar stays put, so the picture is made for the part that can be seen */
 @media(min-width:761px){#world,#snap{height:100dvh}}
+
+
+/* where cards catch the scroll there is no need for a long stretch in which nothing moves */
+.fine .stop::after,.fine .beat::after{height:12svh}
+/* on a computer each card is a sheet of its own, drawn once and then only moved */
+.fine .card{will-change:transform}
