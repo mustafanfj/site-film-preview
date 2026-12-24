@@ -1,8 +1,8 @@
 // What he does at each stop. He does it by himself; press him and the visitor takes over.
 // Small, honest versions of the ideas in the papers, running live.
-import { T, C, clamp, sm, V, Pile, M, cyl, rod, ball, rbox, TO } from './kit.js?v=32c8ce2b';
-import { farm, reefs, kicks, glow } from './demos.js?v=32c8ce2b';
-import { pips, label, unit } from './mind.js?v=32c8ce2b';
+import { T, C, clamp, sm, V, Pile, M, cyl, rod, ball, rbox, TO } from './kit.js?v=0d3d6e2e';
+import { farm, reefs, kicks, glow } from './demos.js?v=0d3d6e2e';
+import { pips, label, unit } from './mind.js?v=0d3d6e2e';
 
 const mv = (k, [x, y, z]) => [x + TO[k][0], y, z + TO[k][1]];
 export const VIEWS = {
@@ -22,7 +22,7 @@ function ribbon(S, max, color, w, opacity = 1) {
   return m;
 }
 
-export function playground({ S, mat, cam, LAB, A, reach, Q, land, ROAD, PARK, RN, carAt, B, U, K, GH, sickAt, sea, boatHome, shoot, tell, still, small, view, stand }) {
+export function playground({ S, mat, cam, LAB, A, reach, Q, land, ROAD, PARK, RN, carAt, B, U, K, GH, sickAt, sea, boatHome, shoot, tell, still, small, view, rest = () => true, stand }) {
   // floating screens are placed by where they should sit on the visitor's screen, so they fit a phone and a laptop alike
   const dirV = V(), PLACES = { // centre x, centre y, width, all in pixels: first on a phone, then on a wide screen. H is the room above the panel
     leaf: [(w, h) => [w * .5, h * .25, Math.min(w * .7, h * .5)], (w, h) => [w * .5, h * .28, Math.min(330, h * .56)]], tag: [(w, h) => [w * .755, h * .27, w * .43], (w, h) => [w * .5 + 70, h * .24, 250]],
@@ -126,7 +126,7 @@ else{bool late=(h>1.5&&h<2.5)||h>3.5;float front=h>2.5&&h<3.5?-1.:late?L:A;a=smo
     // the camera swims to a coral, takes its picture, and the print goes up to be checked and hung
     gz.max = .52; if (mode !== 'reef') { if (gz.shot && !Reef.busy()) { gz.wait -= dt; if (gz.wait < 0) { gz.n = (gz.n + 1) % CORAL0.length; pick(CORAL0[gz.n]); } } }
     const bd = V(boatHome.x, gz.goal.y, boatHome.z).sub(gz.goal).setY(0); RB.copy(gz.goal).addScaledVector(bd.normalize(), (gz.q[3] === 'table' ? .6 : .46) + gz.q[4] * .75); RB.y += .16 + gz.q[4] * .5; const far = gz.rov.distanceTo(RB), st = Math.min(1, (1 - Math.exp(-dt * (mode === 'reef' ? 2.6 : 5)))); gz.rov.lerp(RB, st); gz.rov.y += Math.sin(t * 1.7) * .0006; gz.o.lerp(gz.goal, 1 - Math.exp(-dt * 4)); gz.from.copy(gz.rov); gz.R += (gz.max * wr * (far < .25 ? 1 : .35) - gz.R) * (1 - Math.exp(-dt * 5)); if (mode === 'reef' && gz.idle) gz.R *= .8; gz.calm = far < .12 ? gz.calm + dt : 0;
-    if (!gz.shot && gz.calm > (mode === 'reef' ? .7 : .25) && gz.v) { gz.shot = 1; gz.wait = .5; if (mode !== 'reef') Reef.q = [0, 2, 1, 0, 1, 2][gz.n % 6]; Reef.take(gz.rov, gz.goal, gz.q[3], gz.q[4], still); if (mode === 'reef') { const i = CPIP.indexOf(gz.q); gz.pip = i; } } if (mode === 'reef') say(); }
+    if (!gz.shot && gz.calm > (mode === 'reef' ? .7 : .25) && gz.v && (mode === 'reef' || rest())) { gz.shot = 1; gz.wait = .5; if (mode !== 'reef') Reef.q = [0, 2, 1, 0, 1, 2][gz.n % 6]; Reef.take(gz.rov, gz.goal, gz.q[3], gz.q[4], still); if (mode === 'reef') { const i = CPIP.indexOf(gz.q); gz.pip = i; } } if (mode === 'reef') say(); }
 
   /* ---- what the panel says ---- */
   function say() {
