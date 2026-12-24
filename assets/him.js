@@ -1,6 +1,6 @@
 // Mustafa: one sculpted, skinned figure. The face moves by formula (smile, talk, blink, brows), the arms are solved
 // from shoulder to hand, every finger has two joints.
-import { tris } from './unpack.js?v=146a1262';
+import { tris } from './unpack.js?v=8b6d195a';
 import * as T from './three.module.min.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Q = () => new T.Quaternion(), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const FACE = `uniform vec4 fA;uniform vec4 fB;const vec3 HP=vec3(HPX);const float HS=HSX;
@@ -13,7 +13,7 @@ vec3 face(vec3 w,float part){vec3 p=(w-HP)/HS;float ax=abs(p.x);
  float br=exp(-q2((ax-.28)/.24)-q2((p.y-BY)/.10))*fss(.1,.4,p.z);p.y+=.055*br*fB.y;
  return p*HS+HP;}`;
 export const RT = { value: new T.Vector2(0, 1) };
-import { breathe } from './film.js?v=146a1262';
+import { breathe } from './film.js?v=8b6d195a';
 export async function makeHim(S, get, name = 'n') {
   const [J, raw] = await Promise.all([get('him-' + name + '.json', 'json'), get('him-' + name + '.bin')]), un = b => { const o = J[b], n = o.nv; let q = o.at; const pos = new Float32Array(n * 3), nor = new Int8Array(n * 4), col = new Uint8Array(n * 4), par = new Uint8Array(n * 4), si = new Uint8Array(n * 4), sw = new Uint8Array(n * 4), idx = new Uint32Array(o.nf * 3); for (let a = 0; a < 3; a++) { let s = 0; for (let i = 0; i < n; i++) { s = s + (raw[q + i] | raw[q + n + i] << 8) & 65535; pos[i * 3 + a] = o.lo[a] + s / 65535 * (o.hi[a] - o.lo[a]); } q += n * 2; } for (let a = 0; a < 3; a++, q += n) for (let i = 0; i < n; i++) nor[i * 4 + a] = raw[q + i] << 24 >> 24; for (let a = 0; a < 4; a++, q += n) for (let i = 0; i < n; i++) col[i * 4 + a] = raw[q + i]; for (let i = 0; i < n; i++) par[i * 4] = raw[q + i]; q += n; for (let a = 0; a < 4; a++, q += n) for (let i = 0; i < n; i++) si[i * 4 + a] = raw[q + i]; for (let a = 0; a < 4; a++, q += n) for (let i = 0; i < n; i++) sw[i * 4 + a] = raw[q + i]; const m = o.nf * 3; if (o.ib) { let at = 0; for (const [k, l] of o.ib) { tris(raw, q, l, k, idx, at); q += l; at += k; } } else { let s = 0; for (let i = 0; i < m; i++) { const z = raw[q + i] | raw[q + m + i] << 8 | raw[q + 2 * m + i] << 16; s += z & 1 ? -(z + 1) / 2 : z / 2; idx[i] = s; } }
     for (let i = 0; i < n; i++) if (!nor[i * 4] && !nor[i * 4 + 1] && !nor[i * 4 + 2]) nor[i * 4 + 1] = 127; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 4, true)); g.setAttribute('tint', new T.BufferAttribute(col, 4, true)); g.setAttribute('part8', new T.BufferAttribute(par, 4, true)); g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4, true)); g.setIndex(new T.BufferAttribute(idx, 1)); return g; };
@@ -73,6 +73,7 @@ outgoingLight=clamp(outgoingLight,vec3(0.),vec3(30.));
     wheel: { a: [.066, .418, .215], e: [1, -.55, -.1], f: [-.35, .55, 1], t: [.2, 1, .2], c: 'hold', h: [.02, 0, .03] },
     push: { a: [.130, .420, .170], e: [1, -.55, -.45], f: [-.10, -.10, 1], t: [-.2, 1, .1], c: 'hold', h: [.20, -.10, .03] },
     lean: { a: [.150, .372, .150], e: [1, -.4, -.5], f: [.05, -.35, 1], t: [-1, .3, .1], c: 'flat' },
+    rest: { a: [.118, .292, .158], e: [1, -.35, -.6], f: [-.12, -.22, 1], t: [-1, .3, .1], c: 'flat' }, // a hand lying on a bench
     point: { a: [.222, .395, .150], e: [.6, -.8, -.4], f: [.42, -.42, 1], t: [-.2, 1, .1], c: 'point', h: [.14, .10, .02] },
     dish: { a: [.052, .428, .165], e: [1, -.6, -.3], f: [-.75, .30, .62], t: [.0, 1, .1], c: 'hold', h: [-.04, 0, .03] },
     open: { a: [.215, .425, .120], e: [.5, -1, -.4], f: [.80, .20, .62], t: [-.25, 1, .3], c: 'palm', h: [0, 0, 0] },
