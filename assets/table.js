@@ -1,7 +1,7 @@
 // The overview: the whole trip as a model on a table in front of him. The visitor's scrolling drives a little jeep along its road,
 // forwards and backwards, and the place it is passing comes up to be looked at. Nothing here runs on a clock.
-import { T, V, M, clamp, sm, Pile, box, cyl, ball, lump, rod, rbox } from './kit.js?v=33e792ad';
-import { buggy } from './me.js?v=33e792ad';
+import { T, V, M, clamp, sm, Pile, box, cyl, ball, lump, rod, rbox } from './kit.js?v=e7b166d5';
+import { buggy } from './me.js?v=e7b166d5';
 export function table({ S, FM, props, mat, mesh, drone, ft, breathe }) {
   const pm = f => { const p = new Pile(); f(p); return p.mesh(mat); }, solid = g => g.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
   const FILL = [
@@ -20,7 +20,7 @@ export function table({ S, FM, props, mat, mesh, drone, ft, breathe }) {
   const LAY = [{ w: 1.50, d: .56, k: 1.04, zone: [-.490, -.490, .385], gate: [-.500, 0], at: [[-.610, -.130, 1], [-.385, -.135, 1], [-.250, .150, 0], [-.110, -.130, 1], [.035, .150, 0], [.170, -.135, 1], [.295, .140, 0], [.470, -.125, 1], [.615, .145, 0]], way: [[-.690, .085], [-.60, .005], [-.49, -.012], [-.385, -.018], [-.25, .020], [-.11, .014], [.03, -.004], [.17, .010], [.30, -.004], [.46, .012], [.60, -.004], [.695, .035]] },
     { w: .83, d: .60, k: .98, zone: [-.205, -.078, .400], gate: [-.215, -.06], at: [[-.320, -.175, 1], [-.108, -.180, 1], [.100, -.175, 1], [.306, -.170, 1], [.285, .190, 0], [.143, .195, 0], [.002, .200, 0], [-.158, .195, 0], [-.325, .185, 0]], way: [[-.372, -.085], [-.27, -.062], [-.09, -.058], [.09, -.056], [.26, -.064], [.350, .010], [.26, .078], [.09, .072], [-.08, .074], [-.26, .072], [-.366, .086]] }], REEF = 4, FOG = 5;
   // the visitor's steps: 1 education, 2 the six projects together, 3 to 8 each of them, 9 papers, 10 experience
-  const stepOf = i => i ? i + 2 : 1, itemOf = k => k === 1 ? 0 : k > 2 ? k - 2 : -1;
+  const stepOf = i => i ? i + 2 : 1, itemOf = k => k === 1 ? 0 : k > 2 && k < 11 ? k - 2 : -1;
   const out = { g: new T.Group(), m: [], x: 0, sx: 0, hot: 0, near: 0, up: 0 }; S.add(out.g); out.g.visible = false; let lay = null, way = null, us = [], jeep = null, body = null;
   function build(L) { lay = L; out.g.clear(); out.m = []; const { w, d } = L; way = new T.CatmullRomCurve3(L.way.map(([x, z]) => V(x, 0, z)), false, 'centripetal'); const line = way.getSpacedPoints(160), toRoad = (x, z) => { let m = 9; for (const p of line) m = Math.min(m, (p.x - x) ** 2 + (p.z - z) ** 2); return Math.sqrt(m); };
     us = Array.from({ length: 10 }, (_, k) => { const it = itemOf(k + 1), [x, z] = it < 0 ? L.gate : L.at[it]; let b = 0, m = 9; const x1 = x - (L === LAY[0] && z > .05 ? .080 : 0); line.forEach((p, i) => { const q = Math.abs(p.x - x1) + .25 * Math.abs(p.z - z); if (q < m) { m = q; b = i / 160; } }); return b; });
