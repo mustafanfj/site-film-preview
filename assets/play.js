@@ -1,8 +1,8 @@
 // What he does at each stop. He does it by himself; press him and the visitor takes over.
 // Small, honest versions of the ideas in the papers, running live.
-import { T, C, clamp, sm, V, Pile, M, cyl, rod, ball, rbox, TO } from './kit.js?v=bcdf6315';
-import { farm, reefs, kicks, glow } from './demos.js?v=bcdf6315';
-import { pips, label, unit } from './mind.js?v=bcdf6315';
+import { T, C, clamp, sm, V, Pile, M, cyl, rod, ball, rbox, TO } from './kit.js?v=146a1262';
+import { farm, reefs, kicks, glow } from './demos.js?v=146a1262';
+import { pips, label, unit } from './mind.js?v=146a1262';
 
 const mv = (k, [x, y, z]) => [x + TO[k][0], y, z + TO[k][1]];
 export const VIEWS = {
